@@ -1,0 +1,1780 @@
+Proposed Capstone Project
+Predicting Countries at Risk of Missing Water & Sanitation Targets
+Suggested short project name
+
+WASH-Risk
+
+Possible alternatives:
+
+WASHGuard
+WASHAlert
+WASHWatch
+WASHPredict
+WASHRisk
+
+I would use WASH-Risk for the research/project name and potentially WASHGuard for the Streamlit application.
+
+1. Project Overview
+Core idea
+
+Build a machine-learning-based early-warning system that uses historical WASH progress and socioeconomic indicators to identify countries that are showing characteristics associated with high risk of failing to reach a predefined 2030 WASH target.
+
+Instead of asking:
+
+"What will sanitation coverage be in 2030?"
+
+the project asks:
+
+"Based on the country's historical trajectory and current conditions, is the country at high or low risk of failing to reach the target?"
+
+This creates a binary classification problem:
+
+                 Historical data
+                       │
+                       ▼
+       ┌─────────────────────────────┐
+       │ WASH + socioeconomic data   │
+       │                             │
+       │ Water                      │
+       │ Sanitation                 │
+       │ Hygiene                    │
+       │ Rural/urban disparities    │
+       │ GDP                        │
+       │ Population                 │
+       │ Urbanization               │
+       │ Electricity access         │
+       └──────────────┬──────────────┘
+                      │
+                      ▼
+               Feature Engineering
+                      │
+                      ▼
+              ML Classification
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+       LOW RISK               HIGH RISK
+2. Research Problem
+
+The 2030 Sustainable Development Goal framework establishes ambitious WASH objectives, while historical progress differs substantially between countries.
+
+The latest JMP assessment explicitly notes that achieving 2030 targets for safely managed services is increasingly difficult and that progress is uneven across countries and population groups.
+
+The problem is therefore not simply measuring current WASH coverage.
+
+A country can have:
+
+relatively high coverage but very slow progress,
+low coverage but rapid improvement,
+moderate coverage with a widening rural/urban gap,
+or strong historical improvement that has recently stagnated.
+
+A simple ranking based on the latest coverage percentage would therefore miss important information about trajectory and momentum.
+
+The proposed system combines these dimensions.
+
+3. Main Research Question
+
+Can machine learning identify countries that are at high risk of failing to achieve predefined drinking-water and sanitation improvement targets using historical WASH and socioeconomic indicators?
+
+4. Secondary Research Questions
+
+You can use 3–5 secondary questions.
+
+RQ1
+
+Which historical WASH indicators are most strongly associated with target-missing risk?
+
+RQ2
+
+Does incorporating socioeconomic indicators improve classification performance compared with WASH-only models?
+
+RQ3
+
+Can recent changes in WASH progress provide useful early-warning signals before the target year?
+
+RQ4
+
+Which machine-learning model provides the most reliable classification of high-risk countries?
+
+RQ5
+
+Can explainable AI identify the major factors contributing to an individual country's predicted risk?
+
+That last question is particularly useful for your MSc because it gives you an XAI component rather than stopping at model accuracy.
+
+5. Define the Target Carefully
+
+This is the most important methodological decision in the entire project.
+
+You should not simply define:
+
+HIGH RISK = sanitation < 50%
+
+because that would be arbitrary and would not represent "missing a target."
+
+Instead, establish a target based on the relevant JMP/SDG framework and construct the outcome from historical trajectories.
+
+Recommended approach
+
+Create a target such as:
+
+Will the country fail to reach the predefined 2030 service target based on its historical rate of progress?
+
+For example:
+
+Current sanitation coverage = 43%
+
+Historical progress:
+2005 → 31%
+2010 → 36%
+2015 → 39%
+2020 → 41%
+2024 → 43%
+
+Current progress = slow
+
+Required progress to reach target
+          >
+Historical achievable progress
+
+             ↓
+
+          HIGH RISK
+
+The exact target definition should be finalized after inspecting the JMP indicators and their definitions, rather than inventing a target percentage.
+
+The JMP is particularly suitable because it explicitly monitors progress toward SDG WASH targets and provides country-level estimates.
+
+6. Avoiding Data Leakage
+
+This is another extremely important part of the project.
+
+Suppose you use:
+
+2000–2024 → Features
+2024 → Determine whether target was missed
+
+That would be problematic if your target is derived from information that the model also sees directly.
+
+Instead, construct a historical prediction framework.
+
+Example
+
+Use:
+
+2000–2015 → Features
+2015–2020/2024 → Outcome
+
+or preferably:
+
+2000–2010 → Features → predict future target achievement
+2005–2015 → Features → predict future target achievement
+2010–2020 → Features → predict future target achievement
+
+This gives you multiple historical observations.
+
+For example:
+
+Country	Feature period	Prediction horizon	Target
+A	2000–2010	Future period	High risk
+A	2005–2015	Future period	Low risk
+A	2010–2020	Future period	High risk
+B	2000–2010	Future period	Low risk
+B	2005–2015	Future period	Low risk
+
+This is much more defensible academically.
+
+7. Recommended Dataset Architecture
+
+I would divide the data into two major sources.
+
+Dataset A — WASH
+WHO/UNICEF JMP
+
+Use:
+
+Drinking water
+Sanitation
+Hygiene
+Basic service coverage
+Safely managed service coverage where sufficiently available
+Rural coverage
+Urban coverage
+
+The JMP household database specifically contains estimates of drinking water, sanitation and hygiene progress since 2000.
+
+The latest 2000–2024 report also emphasizes inequalities and rural/urban differences, making these useful features rather than merely supplementary variables.
+
+8. WASH Features
+
+I would not use every possible JMP column.
+
+That could create a messy model and increase missing-data problems.
+
+Instead, build approximately 15–25 meaningful features.
+
+Current-level features
+water_coverage
+sanitation_coverage
+hygiene_coverage
+Rural/urban features
+water_rural
+water_urban
+
+sanitation_rural
+sanitation_urban
+
+hygiene_rural
+hygiene_urban
+Inequality features
+
+Create:
+
+water_urban_rural_gap
+sanitation_urban_rural_gap
+hygiene_urban_rural_gap
+
+For example:
+
+sanitation gap =
+urban sanitation coverage
+-
+rural sanitation coverage
+9. Historical Progress Features
+
+This is where the project becomes much more interesting.
+
+Instead of only using:
+
+sanitation_coverage = 43%
+
+calculate:
+
+Absolute improvement
+sanitation_change_5y
+sanitation_change_10y
+Annualized improvement
+sanitation_annual_rate
+water_annual_rate
+hygiene_annual_rate
+Recent momentum
+
+For example:
+
+2000–2010 rate
+2010–2020 rate
+2020–2024 rate
+
+Then calculate:
+
+progress_acceleration =
+recent_rate - historical_rate
+
+This allows you to distinguish:
+
+Country A
+
+Historical:
++1.5 percentage points/year
+
+Recent:
++0.4 percentage points/year
+
+→ Deceleration
+
+from:
+
+Country B
+
+Historical:
++0.5 percentage points/year
+
+Recent:
++1.3 percentage points/year
+
+→ Acceleration
+
+That is exactly the type of information an early-warning system should capture.
+
+10. Target-Distance Features
+
+Create features representing how far each country is from the target.
+
+For example:
+
+water_target_gap
+sanitation_target_gap
+hygiene_target_gap
+
+Then:
+
+required_annual_progress =
+(target - current_coverage) / years_remaining
+
+This is an extremely useful feature.
+
+Example:
+
+Current sanitation = 45%
+Target = 80%
+
+Gap = 35 percentage points
+
+Years remaining = 6
+
+Required rate =
+35 / 6
+
+= 5.83 percentage points/year
+
+If historical progress is:
+
+0.9 percentage points/year
+
+the country has a very large acceleration requirement.
+
+You could create:
+
+required_vs_historical_ratio
+
+where:
+
+required_vs_historical_ratio =
+required annual rate /
+historical annual rate
+
+This could become one of the strongest features in the project.
+
+11. Socioeconomic Dataset
+
+Use the World Bank World Development Indicators.
+
+The WDI is particularly convenient because its indicators can be accessed programmatically through the World Bank API without an API key.
+
+Recommended variables:
+
+GDP
+GDP per capita
+
+Prefer:
+
+GDP per capita, constant US$
+
+rather than current US$ if appropriate for your analysis.
+
+Population
+Population, total
+Urbanization
+Urban population (% of total)
+Electricity
+Access to electricity (% of population)
+
+The World Bank currently provides electricity-access series through WDI, including annual data extending through 2024 for some variants.
+
+12. Possible Final Feature Set
+
+Your final dataset could look approximately like this:
+
+Category	Feature
+WASH	Water coverage
+WASH	Sanitation coverage
+WASH	Hygiene coverage
+WASH	Water 5-year improvement
+WASH	Sanitation 5-year improvement
+WASH	Hygiene 5-year improvement
+WASH	Water 10-year improvement
+WASH	Sanitation 10-year improvement
+WASH	Hygiene 10-year improvement
+Inequality	Water rural/urban gap
+Inequality	Sanitation rural/urban gap
+Inequality	Hygiene rural/urban gap
+Momentum	Water acceleration
+Momentum	Sanitation acceleration
+Momentum	Hygiene acceleration
+Target	Water target gap
+Target	Sanitation target gap
+Target	Required annual water improvement
+Target	Required annual sanitation improvement
+Socioeconomic	GDP per capita
+Socioeconomic	Population
+Socioeconomic	Urbanization
+Infrastructure	Electricity access
+
+That's approximately 20–25 features, which is very manageable.
+
+13. The Target Variable
+
+Create:
+
+risk
+
+with:
+
+0 = LOW RISK
+1 = HIGH RISK
+
+Conceptually:
+
+                      Target assessment
+                             │
+             ┌───────────────┴───────────────┐
+             │                               │
+      Expected to reach                 Expected to miss
+        target                         target
+             │                               │
+             ▼                               ▼
+         LOW RISK                         HIGH RISK
+Important
+
+Do not use arbitrary labels simply to make the dataset balanced.
+
+Your target should have a clear methodological definition that you can defend in the viva.
+
+14. Better Target Construction
+
+I recommend using a target-achievement simulation.
+
+For each country:
+
+Step 1
+
+Calculate historical trend.
+
+For example:
+
+Sanitation:
+
+2000 = 25%
+2005 = 28%
+2010 = 32%
+2015 = 37%
+2020 = 40%
+Step 2
+
+Estimate historical annual improvement.
+
+historical_rate = X percentage points/year
+Step 3
+
+Determine required rate.
+
+required_rate =
+(target - latest_coverage) / remaining_years
+Step 4
+
+Compare:
+
+required_rate
+        vs
+historical_rate
+Step 5
+
+Generate:
+
+LOW RISK
+
+if historical progress is sufficient under your predefined methodology.
+
+Otherwise:
+
+HIGH RISK
+
+You can make the methodology more robust by incorporating recent momentum, rather than relying on a single linear trend.
+
+15. Three Modeling Approaches
+Model 1 — Logistic Regression
+
+This becomes your interpretable baseline.
+
+It answers:
+
+How does each feature contribute to the probability of high risk?
+
+\(P(Y=1\mid x)=\frac{1}{1+e^{-(\beta_0+\beta_1x)}}\)
+z=-0.5,P(Y=1∣x)=38%
+Below the 0.5 threshold: class 0
+x
+x
+β
+1
+	​
+
+β
+1
+	​
+
+-4
+-2
+2
+4
+0.2
+0.4
+0.6
+0.8
+1
+Predictor x
+0.5 threshold
+x₅₀ = 0.42
+P = 38%
+Class-1 probability · observed: 0 / 1
+Give feedback
+
+Advantages:
+
+Simple
+Explainable
+Excellent baseline
+Easy to discuss in viva
+16. Model 2 — Random Forest
+
+Random Forest can capture:
+
+nonlinear relationships
+feature interactions
+threshold effects
+
+For example:
+
+Low GDP
++
+low sanitation
++
+high rural gap
++
+declining progress
+
+→ high risk
+
+without requiring you to manually specify that relationship.
+
+Use:
+
+RandomForestClassifier
+
+with:
+
+class weighting if needed
+controlled tree depth
+minimum samples per leaf
+hyperparameter tuning
+17. Model 3 — XGBoost
+
+XGBoost becomes your stronger nonlinear model.
+
+It can capture relationships such as:
+
+Current coverage
+        +
+historical momentum
+        +
+GDP
+        +
+urbanization
+        +
+rural gap
+
+and determine complex combinations associated with risk.
+
+However, don't automatically declare XGBoost "best" simply because it is more sophisticated.
+
+Your comparison should be empirical.
+
+18. Model Comparison
+
+Use:
+
+Logistic Regression
+Random Forest
+XGBoost
+
+and compare:
+
+Metric	Purpose
+Accuracy	Overall correctness
+Precision	Reliability of high-risk alerts
+Recall	Ability to identify high-risk countries
+F1-score	Balance between precision and recall
+ROC-AUC	Overall discrimination
+PR-AUC	Useful if high-risk cases are relatively uncommon
+Confusion matrix	Understand errors
+
+For an early-warning system, recall for HIGH RISK is particularly important because a false negative means:
+
+The system failed to warn about a country that was actually at risk.
+
+But don't optimize solely for recall; report the full set of metrics.
+
+19. Class Imbalance
+
+This could become a real issue.
+
+Suppose:
+
+LOW RISK = 80%
+HIGH RISK = 20%
+
+A useless model could achieve:
+
+80% accuracy
+
+by predicting:
+
+LOW RISK
+
+for everyone.
+
+Therefore you should investigate:
+
+class distribution
+
+before modeling.
+
+Potential solutions:
+
+Option A
+
+Class weights.
+
+class_weight="balanced"
+Option B
+
+Threshold optimization.
+
+Instead of automatically:
+
+probability > 0.5 → HIGH RISK
+
+test alternative thresholds.
+
+This is especially relevant because your system is an early-warning system, where the cost of missing a high-risk case can be different from generating a false alarm.
+
+20. Train/Test Strategy
+
+This project should not use a naive random train/test split as the only evaluation method.
+
+Because the data is:
+
+Country × Year
+
+you have temporal structure.
+
+A stronger approach is:
+
+Historical training
+Earlier periods
+       ↓
+Training
+Later periods
+Later periods
+       ↓
+Testing
+
+For example:
+
+2000–2015 → training
+2016–2020 → validation
+2021–2024 → final testing
+
+The exact periods should be selected after inspecting data availability.
+
+This gives you a much more realistic answer to:
+
+"Could this system have provided an early warning using information available at the time?"
+
+21. Country Leakage
+
+You should also think about country leakage.
+
+If the same country appears in both training and testing, the model may partially learn country-specific patterns.
+
+Therefore conduct two evaluations if feasible.
+
+Evaluation A — Temporal
+
+Test whether the model predicts later periods.
+
+Evaluation B — Country holdout
+
+Hold out a subset of countries.
+
+This asks:
+
+Can the model generalize to countries it did not see during training?
+
+This would substantially strengthen the research.
+
+22. Recommended Experimental Design
+
+I would structure the experiments as follows.
+
+Experiment 1
+WASH-only features
+        ↓
+Logistic Regression
+Random Forest
+XGBoost
+Experiment 2
+WASH + socioeconomic features
+        ↓
+Logistic Regression
+Random Forest
+XGBoost
+Experiment 3
+WASH + socioeconomic
++ historical momentum
+        ↓
+Logistic Regression
+Random Forest
+XGBoost
+
+Then determine whether additional information actually improves prediction.
+
+This gives you a proper scientific comparison rather than simply training three models.
+
+23. Ablation Study
+
+This is something I strongly recommend for your MSc.
+
+Compare:
+
+A. WASH only
+B. WASH + socioeconomic
+C. WASH + socioeconomic + momentum
+D. Full model
+
+Example:
+
+Feature group	F1	Recall	ROC-AUC
+WASH	—	—	—
+WASH + socioeconomic	—	—	—
+WASH + momentum	—	—	—
+Full	—	—	—
+
+You fill the numbers after experimentation.
+
+This allows you to answer:
+
+Does socioeconomic context and historical momentum actually improve identification of countries at risk?
+
+That is a much better research contribution than simply saying "XGBoost achieved 91%."
+
+24. Explainable AI
+
+This should be one of your major components.
+
+You already have experience with XAI, so it fits your background well.
+
+Use:
+
+SHAP
+
+for:
+
+Random Forest
+XGBoost
+
+And potentially:
+
+LIME
+
+for individual-country explanations.
+
+25. Global Explanation
+
+You can produce:
+
+Top risk-related features
+
+For example, the eventual result might show:
+
+1. Required sanitation improvement
+2. Recent sanitation slowdown
+3. Rural sanitation gap
+4. Current sanitation coverage
+5. GDP per capita
+6. Water improvement rate
+...
+
+Those are examples of what the analysis might reveal, not predetermined findings.
+
+This becomes a useful research result.
+
+26. Individual Country Explanation
+
+This is where your application becomes interesting.
+
+Suppose the user selects:
+
+Sri Lanka
+
+The application could display:
+
+Predicted Risk
+──────────────
+LOW RISK
+
+Probability:
+23%
+
+Main contributing factors:
+
+✓ Strong sanitation coverage
+✓ Moderate historical improvement
+✓ High electricity access
+
+Risk factors:
+
+⚠ Rural/urban gap
+⚠ Recent slowdown
+
+For another country:
+
+Predicted Risk
+──────────────
+HIGH RISK
+
+Probability:
+82%
+
+Main risk factors:
+
+⚠ Large target gap
+⚠ Low historical improvement
+⚠ Recent slowdown
+⚠ Large rural/urban disparity
+
+This transforms the project from a conventional ML notebook into a useful analytical system.
+
+27. Streamlit Application
+
+I would definitely build a Streamlit app.
+
+Application name
+
+WASHGuard
+
+or:
+
+WASH-Risk
+
+28. Streamlit Page Structure
+Page 1 — Dashboard
+
+Show:
+
+Countries analyzed: XXX
+
+High-risk countries: XX
+
+Low-risk countries: XX
+
+Average sanitation coverage: XX%
+
+Average water coverage: XX%
+
+Then a world map:
+
+                    WORLD MAP
+
+       HIGH RISK / LOW RISK COUNTRIES
+29. Page 2 — Country Risk Explorer
+
+Dropdown:
+
+Select country:
+[ Sri Lanka ▼ ]
+
+Display:
+
+Sri Lanka
+
+Risk classification
+LOW RISK
+
+Risk probability
+24%
+
+Current sanitation
+XX%
+
+Current water
+XX%
+
+Current hygiene
+XX%
+
+Then charts.
+
+30. Historical Trend
+
+For selected country:
+
+Sanitation Coverage
+
+100% ┤
+     │
+ 80% ┤
+     │
+ 60% ┤                    ●
+     │              ●
+ 40% ┤       ●   ●
+     │   ●
+ 20% ┤ ●
+     └────────────────────────
+       2000 2005 2010 2015 2020 2024
+
+Similarly:
+
+Water
+Sanitation
+Hygiene
+31. Risk Explanation
+
+Display:
+
+Positive factors
+✓ Strong historical progress
+✓ High current coverage
+Risk factors
+⚠ Recent slowdown
+⚠ High rural/urban disparity
+⚠ Large target gap
+
+These explanations should be generated from your XAI/model output rather than manually hard-coded.
+
+32. Page 3 — Global Risk Map
+
+Interactive map:
+
+Country → Risk probability
+
+User can hover over a country:
+
+Country:
+Nepal
+
+Risk:
+HIGH
+
+Probability:
+78%
+
+You could use:
+
+Plotly
+GeoPandas
+Plotly choropleth
+33. Page 4 — Feature Importance
+
+Display:
+
+What drives risk?
+
+        Feature importance
+
+Required improvement       ███████████
+Recent progress rate       █████████
+Rural/urban gap            ███████
+Sanitation coverage        ██████
+GDP per capita             ████
+Urbanization               ███
+
+Again, the actual ordering must come from your model.
+
+34. Page 5 — Model Performance
+
+Display:
+
+Model Performance
+
+                    F1     Recall    ROC-AUC
+
+Logistic Regression
+Random Forest
+XGBoost
+
+And:
+
+confusion matrix
+ROC curve
+precision-recall curve
+
+This makes the application useful during your viva.
+
+35. Data Pipeline
+
+Your architecture could be:
+
+             JMP
+              │
+              ▼
+      WASH Raw Dataset
+              │
+              │
+World Bank ───┤
+WDI          │
+              ▼
+       Data Integration
+              │
+              ▼
+       Data Cleaning
+              │
+              ▼
+     Feature Engineering
+              │
+       ┌──────┴──────┐
+       ▼             ▼
+ Historical       Target
+ Features        Generation
+       │             │
+       └──────┬──────┘
+              ▼
+        ML Dataset
+              │
+              ▼
+      Train / Validation
+              │
+              ▼
+       Model Training
+              │
+       ┌──────┼──────┐
+       ▼      ▼      ▼
+      LR     RF    XGBoost
+       │      │      │
+       └──────┼──────┘
+              ▼
+      Model Evaluation
+              │
+              ▼
+             XAI
+              │
+              ▼
+         Streamlit
+              │
+              ▼
+       Early Warning
+          Dashboard
+36. Data Processing Pipeline
+
+Create separate scripts/notebooks.
+
+project/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── external/
+│
+├── notebooks/
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_feature_engineering.ipynb
+│   ├── 04_target_creation.ipynb
+│   ├── 05_model_training.ipynb
+│   ├── 06_model_evaluation.ipynb
+│   └── 07_xai.ipynb
+│
+├── src/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── feature_engineering.py
+│   ├── target.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── explain.py
+│
+├── models/
+│
+├── app/
+│   └── app.py
+│
+├── requirements.txt
+│
+└── README.md
+37. Technology Stack
+Programming
+
+Python
+
+Data processing
+pandas
+NumPy
+Visualization
+Matplotlib
+Seaborn
+Plotly
+Machine learning
+scikit-learn
+XGBoost
+Explainability
+SHAP
+LIME
+Application
+
+Streamlit
+
+Data sources
+WHO/UNICEF JMP
+World Bank WDI
+Version control
+
+GitHub
+
+38. Missing Data Strategy
+
+This will probably be one of your biggest practical challenges.
+
+Not every country will have complete observations for:
+
+water
+sanitation
+hygiene
+GDP
+electricity
+urbanization
+
+Don't simply delete every row containing a missing value.
+
+Instead:
+
+Step 1
+
+Measure missingness.
+
+Feature       Missing %
+Water             X%
+Sanitation        X%
+GDP               X%
+...
+Step 2
+
+Remove features with excessive missingness if necessary.
+
+Step 3
+
+For suitable variables, use:
+
+interpolation for historical time-series variables
+forward/backward filling where methodologically justified
+median imputation
+model-based imputation if justified
+Step 4
+
+Document every decision.
+
+39. Country Matching
+
+JMP and World Bank may use slightly different country names.
+
+For example:
+
+JMP country name
+        ↓
+ISO3
+        ↓
+World Bank country
+
+Use ISO-3 country codes as your primary join key wherever possible.
+
+This prevents problems such as:
+
+"Côte d'Ivoire"
+vs
+"Ivory Coast"
+40. Outliers
+
+Check for:
+
+impossible percentages
+values >100
+negative values
+sudden unrealistic jumps
+duplicated country/year observations
+
+For WASH percentages:
+
+0 ≤ coverage ≤ 100
+
+should generally hold.
+
+41. Exploratory Data Analysis
+
+Your EDA chapter should contain:
+
+Distribution
+Water coverage distribution
+Sanitation coverage distribution
+Hygiene coverage distribution
+Geographic analysis
+WASH coverage by region
+Temporal trends
+Global WASH progress
+2000 → 2024
+Relationship analysis
+
+For example:
+
+GDP per capita
+      vs
+Sanitation coverage
+
+and:
+
+GDP per capita
+      vs
+Historical improvement
+
+Don't assume the relationship is linear.
+
+42. Important EDA Question
+
+One particularly useful analysis:
+
+Does high current coverage necessarily imply low future risk?
+
+You may find cases where:
+
+High current coverage
++
+very slow recent progress
++
+large required acceleration
+
+→ high risk
+
+That directly supports the motivation for your project.
+
+43. Baseline Models
+
+Before your three main models, create simple baselines.
+
+Baseline 1
+
+Majority classifier.
+
+Always predict LOW RISK
+Baseline 2
+
+Simple rule-based model.
+
+For example:
+
+if required_rate > historical_rate:
+    HIGH RISK
+else:
+    LOW RISK
+
+The exact rule should correspond to your target-generation methodology.
+
+Then demonstrate whether ML provides additional predictive value beyond simple rules.
+
+This is scientifically valuable.
+
+44. Hyperparameter Tuning
+
+Don't perform enormous hyperparameter searches.
+
+For MSc scope, use:
+
+Random Forest
+
+Tune:
+
+n_estimators
+max_depth
+min_samples_split
+min_samples_leaf
+max_features
+XGBoost
+
+Tune:
+
+n_estimators
+max_depth
+learning_rate
+subsample
+colsample_bytree
+min_child_weight
+
+Use:
+
+RandomizedSearchCV
+
+or a modest GridSearchCV.
+
+45. Cross Validation
+
+Use appropriate cross-validation for the data structure.
+
+For temporal evaluation:
+
+TimeSeriesSplit
+
+or rolling-origin validation.
+
+For country generalization:
+
+GroupKFold
+
+where:
+
+group = country
+
+This gives you two useful perspectives.
+
+46. Final Model Selection
+
+Do not say:
+
+"XGBoost is the best because XGBoost is powerful."
+
+Instead:
+
+"The models were evaluated using predefined performance metrics under the same validation framework. The final model was selected based on the evaluation results and the intended use of the system."
+
+If two models perform similarly, you can discuss the trade-off between:
+
+performance
+vs
+interpretability
+
+without forcing a winner.
+
+47. Uncertainty
+
+An excellent additional feature would be to display:
+
+Risk probability
+
+rather than only:
+
+HIGH RISK
+
+For example:
+
+HIGH RISK
+
+Probability: 82%
+
+versus:
+
+HIGH RISK
+
+Probability: 53%
+
+Both are classified HIGH RISK, but the second is much less certain.
+
+This makes the system more useful.
+
+48. Risk Categories
+
+Your research target should remain binary:
+
+HIGH RISK
+LOW RISK
+
+But the application can optionally display probability:
+
+HIGH RISK
+82% probability
+
+rather than creating arbitrary:
+
+LOW
+MEDIUM
+HIGH
+VERY HIGH
+
+This keeps the ML problem clean.
+
+49. Example End-to-End Scenario
+
+Imagine:
+
+Country A
+
+Historical sanitation:
+
+2005   31%
+2010   36%
+2015   39%
+2020   41%
+2024   43%
+
+The model calculates:
+
+Current coverage = 43%
+
+Historical improvement = 0.8 pp/year
+
+Recent improvement = 0.4 pp/year
+
+Target gap = XX pp
+
+Required improvement = X.X pp/year
+
+Rural/urban gap = XX pp
+
+GDP per capita = XXXX
+
+Electricity access = XX%
+
+The model produces:
+
+P(HIGH RISK) = 0.81
+
+Therefore:
+
+HIGH RISK
+
+XAI:
+
+Main contributing factors:
+
+1. Large required improvement
+2. Recent sanitation slowdown
+3. Large rural/urban gap
+4. Low historical improvement
+
+That's an excellent demonstration for your viva.
+
+50. Research Contribution
+
+Your contribution isn't:
+
+"I trained XGBoost on WASH data."
+
+That's too weak.
+
+Your contribution is:
+
+1. Early-warning formulation
+
+Reframe WASH monitoring as a risk-classification problem.
+
+2. Multi-source integration
+
+Combine:
+
+WASH
++
+economic
++
+infrastructure
++
+demographic
+
+information.
+
+3. Historical momentum
+
+Explicitly incorporate:
+
+progress
++
+deceleration
++
+target distance
+4. Explainability
+
+Explain why a country is classified as high risk.
+
+5. Interactive decision-support prototype
+
+Provide the result through a Streamlit dashboard.
+
+51. What Makes It MSc-Level
+
+The project has several layers:
+
+Data engineering
+       +
+Time-series feature engineering
+       +
+Target construction
+       +
+Classification
+       +
+Temporal validation
+       +
+Model comparison
+       +
+XAI
+       +
+Interactive deployment
+
+That's enough depth for an MSc capstone without becoming unnecessarily complicated.
+
+52. Difficulty Breakdown
+
+I'd revise your original 5.5/10 slightly upward.
+
+Component	Difficulty
+JMP acquisition	2/10
+WDI acquisition	2/10
+Data integration	4/10
+Missing values	5/10
+Feature engineering	5/10
+Target construction	7/10
+ML models	4/10
+Temporal validation	6/10
+XAI	5/10
+Streamlit	4/10
+Research interpretation	6/10
+Overall
+
+~6/10
+
+The models themselves are not the difficult part.
+
+The difficult part—and the part that makes the project academically interesting—is constructing a defensible target and avoiding temporal/data leakage.
+
+53. Data Availability
+
+This is one of the strongest aspects of the project.
+
+JMP states that its global database contains nearly 9,000 national datasets covering 237 countries, areas and territories. Its household data cover drinking water, sanitation and hygiene since 2000.
+
+The latest household report covers 2000–2024 and explicitly includes analysis of inequalities and progress toward 2030.
+
+WDI provides the additional socioeconomic indicators and has an API suitable for automated data collection.
+
+So this satisfies your requirement of using freely available, long-running, authoritative datasets without depending on Kaggle.
+
+54. Expected Dataset Size
+
+Don't worry about having only ~237 countries.
+
+Your observations can be:
+
+Country × historical period
+
+rather than simply:
+
+Country
+
+For example, with several rolling historical windows:
+
+237 countries
+×
+multiple prediction periods
+
+you can potentially produce hundreds to thousands of country-period observations, subject to actual data availability.
+
+That is much more suitable for your three models.
+
+55. One Important Change I'd Make
+
+I would slightly change your original project wording.
+
+Instead of:
+
+Predicting Countries at Risk of Missing Water & Sanitation Targets
+
+use:
+
+Machine Learning-Based Early Warning of Countries at Risk of Missing WASH Targets
+
+Then your research question becomes:
+
+Can machine learning provide an early warning of countries at risk of missing predefined 2030 drinking-water and sanitation targets using historical WASH, demographic, economic and infrastructure indicators?
+
+This makes the early-warning contribution explicit.
+
+56. Proposed Thesis/Report Structure
+Chapter 1 — Introduction
+Background
+WASH and global development
+2030 targets
+Problem statement
+Research gap
+Research questions
+Objectives
+Significance
+Scope
+Chapter 2 — Literature Review
+2.1 WASH monitoring
+2.2 SDG/WASH targets
+2.3 Socioeconomic determinants of WASH
+2.4 Machine learning for development indicators
+2.5 Risk prediction
+2.6 Explainable AI
+2.7 Research gap
+57. Chapter 3 — Methodology
+Data Sources
+     ↓
+Data Collection
+     ↓
+Data Integration
+     ↓
+Cleaning
+     ↓
+Feature Engineering
+     ↓
+Target Construction
+     ↓
+Exploratory Analysis
+     ↓
+Train/Validation/Test
+     ↓
+Model Development
+     ↓
+Model Evaluation
+     ↓
+XAI
+     ↓
+Deployment
+58. Chapter 4 — Results
+4.1 Dataset characteristics
+4.2 EDA
+4.3 Target distribution
+4.4 Baseline performance
+4.5 Model results
+4.6 Feature-group experiments
+4.7 Error analysis
+4.8 Explainability
+4.9 Country-level case studies
+59. Chapter 5 — Discussion
+
+Discuss:
+
+Why certain features matter
+Differences between models
+False positives
+False negatives
+Regional patterns
+Limitations
+Implications for WASH monitoring
+
+Be careful not to interpret model associations as causal effects.
+
+For example:
+
+"GDP per capita was an important predictive feature"
+
+is appropriate.
+
+But:
+
+"Increasing GDP will cause WASH progress"
+
+would require a causal study and should not be claimed from this model.
+
+60. Chapter 6 — Conclusion
+
+Summarize:
+
+research question
+methodology
+major findings
+model performance
+XAI findings
+application
+limitations
+future research
+61. Project Objectives
+
+You can use these directly in your proposal.
+
+General Objective
+
+To develop an explainable machine-learning-based early-warning system for identifying countries at risk of failing to achieve predefined 2030 drinking-water and sanitation targets using historical WASH and socioeconomic indicators.
+
+Specific Objectives
+To collect and integrate historical household WASH data from the WHO/UNICEF JMP with socioeconomic and infrastructure indicators from the World Bank.
+To engineer temporal, progress and inequality features representing current WASH conditions, historical improvement, recent momentum and distance from predefined targets.
+To develop a binary classification framework for identifying countries at high or low risk of missing predefined WASH targets.
+To compare Logistic Regression, Random Forest and XGBoost under consistent temporal validation procedures.
+To investigate the contribution of different feature groups through controlled experiments and ablation analysis.
+To apply explainable AI techniques to identify the major factors contributing to country-level risk predictions.
+To develop an interactive Streamlit dashboard for exploring country-level WASH risk predictions and explanations.
+62. Final Project Workflow
+
+The complete project can ultimately be summarized as:
+
+             ┌───────────────────┐
+             │     JMP Data      │
+             │     2000–2024     │
+             └─────────┬─────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │      WDI Data     │
+             │ Economic + Social │
+             └─────────┬─────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Data Integration│
+              └────────┬────────┘
+                       │
+                       ▼
+              ┌─────────────────┐
+              │ Data Cleaning    │
+              └────────┬────────┘
+                       │
+                       ▼
+          ┌─────────────────────────┐
+          │ Feature Engineering     │
+          │                         │
+          │ Coverage                │
+          │ Progress                │
+          │ Momentum                │
+          │ Rural/Urban gaps        │
+          │ Target distance         │
+          │ GDP                     │
+          │ Population              │
+          │ Urbanization            │
+          │ Electricity             │
+          └────────────┬────────────┘
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ Target Generation │
+             │                   │
+             │ HIGH RISK         │
+             │ LOW RISK          │
+             └─────────┬─────────┘
+                       │
+                       ▼
+            ┌──────────────────────┐
+            │ Temporal Validation   │
+            └──────────┬───────────┘
+                       │
+             ┌─────────┼─────────┐
+             ▼         ▼         ▼
+          Logistic   Random    XGBoost
+         Regression  Forest
+             │         │         │
+             └─────────┼─────────┘
+                       ▼
+               Model Evaluation
+                       │
+                       ▼
+                    XAI
+                       │
+             ┌─────────┴──────────┐
+             ▼                    ▼
+       Global Factors       Country Explanation
+             │                    │
+             └─────────┬──────────┘
+                       ▼
+                Streamlit App
+                       │
+                       ▼
+             ┌────────────────────┐
+             │   WASH EARLY       │
+             │   WARNING SYSTEM   │
+             └────────────────────┘
+My recommended final scope
+
+Keep the project exactly this size. Don't expand it into predicting every SDG or building a huge deep-learning system.
+
+The strongest version is:
+
+JMP WASH + World Bank WDI → temporal/trajectory features → defensible 2030 risk label → Logistic Regression/RF/XGBoost → temporal evaluation → SHAP/LIME → Streamlit early-warning dashboard.
+
+That gives you a project that is data-rich, Sri Lanka/development relevant, reproducible, explainable, deployable, and sufficiently research-oriented for a Master's capstone, while avoiding the need for Kaggle or an unnecessarily complicated deep-learning architecture.
+
+The next thing I would do before writing any code is lock down the exact 2030 target definition and build the target-labeling methodology, because that is the one part that can make or break the academic validity of this project.

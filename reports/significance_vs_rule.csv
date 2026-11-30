@@ -1,0 +1,37 @@
+service,subset,model,selected,delta_f1_vs_rule,f1_ci_low,f1_ci_high,delta_acc_vs_rule,acc_ci_low,acc_ci_high,a_right_b_wrong,a_wrong_b_right,p_value
+wat,all,Logistic Regression,False,-0.0361,-0.0641,-0.0134,-0.0527,-0.0918,-0.0191,1,23,2.9802322387695312e-06
+wat,borderline,Logistic Regression,False,-0.0683,-0.1356,-0.0129,-0.0897,-0.1726,-0.0175,1,16,0.000274658203125
+wat,all,SVM (RBF),False,-0.0321,-0.057,-0.0113,-0.0471,-0.0816,-0.0167,0,20,1.9073486328125e-06
+wat,borderline,SVM (RBF),False,-0.0624,-0.1228,-0.0173,-0.0839,-0.1561,-0.0241,0,14,0.0001220703125
+wat,all,Neural network (MLP),False,-0.0228,-0.0446,-0.0048,-0.033,-0.0635,-0.0071,0,14,0.0001220703125
+wat,borderline,Neural network (MLP),False,-0.0498,-0.1035,-0.0087,-0.0666,-0.135,-0.012,0,11,0.0009765625
+wat,all,Random Forest,False,0.0046,0.0,0.0124,0.0068,0.0,0.0187,3,0,0.25
+wat,borderline,Random Forest,False,0.0129,0.0,0.0345,0.0183,0.0,0.0482,3,0,0.25
+wat,all,Extra Trees,True,-0.0016,-0.0135,0.0096,-0.0024,-0.021,0.0141,3,4,1.0
+wat,borderline,Extra Trees,True,0.0091,-0.0079,0.0315,0.0123,-0.012,0.0424,3,1,0.625
+wat,all,XGBoost,False,0.0016,-0.0147,0.0186,0.0017,-0.0237,0.0283,7,6,1.0
+wat,borderline,XGBoost,False,-0.0013,-0.0401,0.0354,-0.0057,-0.0651,0.0491,5,6,1.0
+wat,all,LightGBM,False,0.003,-0.0061,0.0146,0.0043,-0.0095,0.0214,4,2,0.6875
+wat,borderline,LightGBM,False,0.0095,-0.013,0.0405,0.0125,-0.0192,0.0552,4,2,0.6875
+wat,all,CatBoost,False,0.0,-0.0135,0.0135,-0.0005,-0.0213,0.0211,4,4,1.0
+wat,borderline,CatBoost,False,0.0021,-0.0332,0.0366,0.0004,-0.0529,0.0529,4,4,1.0
+wat,all,Stacking ensemble,False,-0.0031,-0.0162,0.009,-0.0048,-0.0238,0.0141,3,5,0.7265625
+wat,borderline,Stacking ensemble,False,0.0053,-0.0172,0.0292,0.0063,-0.0294,0.0417,3,2,1.0
+san,all,Logistic Regression,False,-0.0028,-0.0115,0.0028,-0.0041,-0.0162,0.0041,1,3,0.625
+san,borderline,Logistic Regression,False,-0.0099,-0.0391,0.0101,-0.0125,-0.0461,0.0127,1,3,0.625
+san,all,SVM (RBF),False,-0.0402,-0.0625,-0.0216,-0.063,-0.0941,-0.0346,3,34,1.233129296451807e-07
+san,borderline,SVM (RBF),False,-0.0461,-0.1005,-0.0091,-0.0632,-0.1288,-0.0127,0,10,0.001953125
+san,all,Neural network (MLP),False,-0.0083,-0.0186,0.0,-0.0119,-0.0247,0.0,0,6,0.03125
+san,borderline,Neural network (MLP),False,-0.0326,-0.0738,0.0,-0.039,-0.0875,0.0,0,6,0.03125
+san,all,Random Forest,False,0.0014,0.0,0.0045,0.002,0.0,0.0062,1,0,1.0
+san,borderline,Random Forest,False,0.0052,0.0,0.0174,0.0066,0.0,0.02,1,0,1.0
+san,all,Extra Trees,False,-0.0014,-0.0045,0.0,-0.002,-0.0061,0.0,0,1,1.0
+san,borderline,Extra Trees,False,-0.0052,-0.0175,0.0,-0.0064,-0.0195,0.0,0,1,1.0
+san,all,XGBoost,False,0.0027,0.0,0.0069,0.004,0.0,0.0101,2,0,0.5
+san,borderline,XGBoost,False,0.0103,0.0,0.0264,0.013,0.0,0.0323,2,0,0.5
+san,all,LightGBM,False,0.0027,0.0,0.0069,0.004,0.0,0.0101,2,0,0.5
+san,borderline,LightGBM,False,0.0103,0.0,0.0264,0.013,0.0,0.0323,2,0,0.5
+san,all,CatBoost,True,0.0027,0.0,0.0069,0.004,0.0,0.0101,2,0,0.5
+san,borderline,CatBoost,True,0.0103,0.0,0.0264,0.013,0.0,0.0323,2,0,0.5
+san,all,Stacking ensemble,False,-0.0056,-0.014,0.0,-0.008,-0.0203,0.0,0,4,0.125
+san,borderline,Stacking ensemble,False,-0.0215,-0.0571,0.0,-0.0259,-0.0645,0.0,0,4,0.125

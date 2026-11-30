@@ -1,0 +1,13 @@
+label,split,n,countries,high_risk_pct
+offtrack_wat,train,634,161,63.2
+offtrack_wat,val,319,162,66.8
+offtrack_wat,test,423,145,78.0
+offtrack_wat,all labelled,2137,172,69.4
+offtrack_san,train,698,178,67.9
+offtrack_san,val,357,179,69.5
+offtrack_san,test,493,169,75.1
+offtrack_san,all labelled,2407,187,71.1
+slowdown_san,train,496,131,2.8
+slowdown_san,val,262,131,6.1
+slowdown_san,test,351,120,20.5
+slowdown_san,all labelled,1727,135,7.7

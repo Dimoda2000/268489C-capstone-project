@@ -1,0 +1,100 @@
+feature,mean_abs_shap,label
+wat_hist_to_required,0.07884875310317657,Water: hist to required
+wat_projected_2030_gap,0.07160051366803541,Water: projected 2030 gap
+wat_recent_margin,0.06531572964745042,Water: recent margin
+wat_pace_margin,0.04902825528475877,Water: pace margin
+san_projected_2030_gap,0.011520834637982234,Sanitation: projected 2030 gap
+san_pace_margin,0.010172109249117583,Sanitation: pace margin
+wat_required_rate,0.009563861689195445,Water: required rate
+wat_rural_rate_5y,0.009514751623002915,Water: rural rate 5y
+wat_gap_change_5y,0.00857674270546866,Water: gap change 5y
+san_required_rate,0.008149058664432605,Sanitation: required rate
+san_recent_margin,0.00789023588712404,Sanitation: recent margin
+wat_limited,0.0072166955959910946,Water: limited
+electricity,0.006437545015334311,Electricity
+region_Sub-Saharan Africa,0.006335613667014887,Region sub-saharan africa
+wat_safely_managed,0.005317468343455472,Water: safely managed
+log_gdp_pc,0.004878495744813335,Log gdp pc
+san_target_gap,0.0046067727831419596,Sanitation: target gap
+wat_rate_recent,0.00411858920074551,Water: rate recent
+wat_basic,0.004055609921545166,Water: basic
+san_rural_rate_5y,0.0038944902459479643,Sanitation: rural rate 5y
+san_limited,0.0037426838952557195,Sanitation: limited
+san_basic_urban,0.0036946029395529077,Sanitation: basic urban
+san_headroom,0.0036707253045983983,Sanitation: headroom
+san_hist_to_required,0.0036379138165114596,Sanitation: hist to required
+san_gap_change_5y,0.0035288022146655455,Sanitation: gap change 5y
+log_population,0.0032932037064102625,Log population
+wat_headroom,0.0032928040754224837,Water: headroom
+region_Latin America and the Caribbean,0.003266598642971904,Region latin america and the caribbean
+wat_basic_urban,0.003236760254177618,Water: basic urban
+san_basic,0.0030789555806159915,Sanitation: basic
+san_basic_rural,0.0030699752307998935,Sanitation: basic rural
+wat_rate_early,0.003057579112018128,Water: rate early
+region_Central and Southern Asia,0.00298479529698153,Region central and southern asia
+wat_accel,0.0029838283791920406,Water: accel
+missing: san_hist_to_required,0.002980345587821786,Missing: san hist to required
+income_group,0.0029059817596792078,Income group
+is_sids,0.0027416682462036803,Is sids
+missing: san_safely_managed,0.0027335563816923347,Missing: san safely managed
+san_urban_rural_gap,0.002657032579318029,Sanitation: urban rural gap
+health_exp_gdp,0.0026537042812660623,Health exp gdp
+wat_rate_5y,0.0024399225634485267,Water: rate 5y
+wat_basic_rural,0.0022230103682035034,Water: basic rural
+wat_target_gap,0.002185298630050821,Water: target gap
+wat_unimproved,0.002053556491447248,Water: unimproved
+urban_pct,0.001940074954384592,Urban pct
+is_lldc,0.0018854302505171934,Is lldc
+urban_pct_change_5y,0.001861605318296492,Urban pct change 5y
+missing: log_oda_pc,0.001846036096934224,Missing: log oda pc
+wat_urban_rural_gap,0.0018224229371579803,Water: urban rural gap
+log_oda_pc,0.0017875785140692342,Log oda pc
+san_safely_managed,0.0017123396181151613,Sanitation: safely managed
+pop_growth,0.0016572755186140167,Pop growth
+gdp_pc_growth_5y,0.001641592119766659,Gdp pc growth 5y
+region_Oceania,0.00148178688613505,Region oceania
+wat_noservice,0.0014700129654415283,Water: noservice
+region_Europe and Northern America,0.001467629750329537,Region europe and northern america
+san_urban_rate_5y,0.0014471130211515437,Sanitation: urban rate 5y
+wat_urban_rate_5y,0.0013794670286536431,Water: urban rate 5y
+san_unimproved,0.0013377253433157032,Sanitation: unimproved
+missing: wat_safely_managed,0.0012803138816276476,Missing: wat safely managed
+region_Eastern and South-Eastern Asia,0.0012411962396707528,Region eastern and south-eastern asia
+san_rate_early,0.0011643809317696799,Sanitation: rate early
+region_Northern Africa and Western Asia,0.0011616525671532545,Region northern africa and western asia
+san_rate_5y,0.0011133765895647307,Sanitation: rate 5y
+is_fragile,0.001074845589155654,Is fragile
+san_rate_recent,0.0009671291515147168,Sanitation: rate recent
+san_noservice,0.0009485860326574209,Sanitation: noservice
+missing: wat_urban_rate_5y,0.0009082602566086203,Missing: wat urban rate 5y
+san_accel,0.0006884738566364985,Sanitation: accel
+missing: san_basic_urban,0.0006704447596656475,Missing: san basic urban
+missing: wat_basic_urban,0.00048186448451388976,Missing: wat basic urban
+is_ldc,0.0004073444440774659,Is ldc
+electricity_change_5y,0.00040115314613175986,Electricity change 5y
+missing: electricity,0.00021477837517522113,Missing: electricity
+missing: san_urban_rate_5y,0.0002141504476009665,Missing: san urban rate 5y
+missing: wat_gap_change_5y,0.00020012361945417797,Missing: wat gap change 5y
+missing: san_rural_rate_5y,0.0001784655565621191,Missing: san rural rate 5y
+missing: income_group,0.00017517129513490852,Missing: income group
+missing: pop_growth,0.00014148664312765215,Missing: pop growth
+missing: urban_pct_change_5y,0.00012721233364002246,Missing: urban pct change 5y
+missing: wat_rural_rate_5y,0.00011809402774434061,Missing: wat rural rate 5y
+missing: health_exp_gdp,0.00011621217027242029,Missing: health exp gdp
+missing: gdp_pc_growth_5y,0.00010577159627021535,Missing: gdp pc growth 5y
+missing: urban_pct,0.0001049388689544624,Missing: urban pct
+missing: log_gdp_pc,0.00010003429087909404,Missing: log gdp pc
+missing: log_population,8.76318707664865e-05,Missing: log population
+missing: electricity_change_5y,7.919771181642131e-05,Missing: electricity change 5y
+missing: wat_basic_rural,7.404671375477841e-05,Missing: wat basic rural
+missing: san_urban_rural_gap,7.355546533258117e-05,Missing: san urban rural gap
+missing: san_basic_rural,7.25090750859681e-05,Missing: san basic rural
+missing: san_gap_change_5y,6.83154173756932e-05,Missing: san gap change 5y
+missing: wat_urban_rural_gap,5.197910955304042e-05,Missing: wat urban rural gap
+missing: wat_noservice,2.485179973721638e-05,Missing: wat noservice
+missing: san_rate_5y,3.164869267757971e-06,Missing: san rate 5y
+missing: san_noservice,2.236401697477522e-06,Missing: san noservice
+missing: san_projected_2030_gap,7.321529799028361e-07,Missing: san projected 2030 gap
+missing: san_pace_margin,4.9180150667221184e-20,Missing: san pace margin
+missing: san_rate_early,0.0,Missing: san rate early
+missing: san_accel,0.0,Missing: san accel

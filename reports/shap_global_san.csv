@@ -1,0 +1,108 @@
+feature,mean_abs_shap,label
+san_recent_margin,1.8804778059017233,Sanitation: recent margin
+san_projected_2030_gap,0.8269198145179869,Sanitation: projected 2030 gap
+san_hist_to_required,0.7934544259926706,Sanitation: hist to required
+san_pace_margin,0.635243909868958,Sanitation: pace margin
+san_accel,0.17487793269766502,Sanitation: accel
+electricity,0.15011228275403196,Electricity
+san_headroom,0.14367557777005568,Sanitation: headroom
+wat_accel,0.12816897493276538,Water: accel
+wat_pace_margin,0.12570644546922558,Water: pace margin
+wat_projected_2030_gap,0.12548957838014135,Water: projected 2030 gap
+wat_limited,0.12113203606599715,Water: limited
+san_basic,0.10905912022620909,Sanitation: basic
+wat_unimproved,0.10245013405448646,Water: unimproved
+wat_basic_urban,0.0995967354381876,Water: basic urban
+log_oda_pc,0.09211702388271562,Log oda pc
+log_population,0.08813447687309474,Log population
+san_urban_rate_5y,0.08141147296396281,Sanitation: urban rate 5y
+san_rate_early,0.0757480349474404,Sanitation: rate early
+san_limited,0.07459517966945382,Sanitation: limited
+san_unimproved,0.07450257689366957,Sanitation: unimproved
+san_required_rate,0.07370043028855916,Sanitation: required rate
+san_basic_urban,0.07337528560035082,Sanitation: basic urban
+wat_hist_to_required,0.07328888522024019,Water: hist to required
+san_rate_recent,0.06464285503629752,Sanitation: rate recent
+san_safely_managed,0.06415314675107825,Sanitation: safely managed
+gdp_pc_growth_5y,0.061967132308423836,Gdp pc growth 5y
+san_basic_rural,0.060983222790489185,Sanitation: basic rural
+san_rate_5y,0.06067276306332634,Sanitation: rate 5y
+san_rural_rate_5y,0.058264767651254,Sanitation: rural rate 5y
+san_target_gap,0.04944852666505367,Sanitation: target gap
+electricity_change_5y,0.04746211499492127,Electricity change 5y
+wat_required_rate,0.044920457984826974,Water: required rate
+wat_target_gap,0.0404104799599882,Water: target gap
+region_Sub-Saharan Africa,0.036515406432733225,Region sub-saharan africa
+log_gdp_pc,0.03631536808270221,Log gdp pc
+san_gap_change_5y,0.03375116474379697,Sanitation: gap change 5y
+health_exp_gdp,0.03092400641775731,Health exp gdp
+san_noservice,0.030450692930647023,Sanitation: noservice
+urban_pct_change_5y,0.02665539815156462,Urban pct change 5y
+wat_safely_managed,0.026037820466722233,Water: safely managed
+wat_noservice,0.025012237555678454,Water: noservice
+wat_urban_rural_gap,0.02324431007233027,Water: urban rural gap
+urban_pct,0.02256512002520692,Urban pct
+wat_urban_rate_5y,0.022394086456233978,Water: urban rate 5y
+pop_growth,0.020791801562078834,Pop growth
+wat_basic,0.019408895536257464,Water: basic
+wat_rate_5y,0.018216863722530327,Water: rate 5y
+wat_recent_margin,0.016426357709590722,Water: recent margin
+is_sids,0.016072966772372126,Is sids
+missing: wat_safely_managed,0.01563029404368018,Missing: wat safely managed
+wat_headroom,0.015509956514895448,Water: headroom
+wat_basic_rural,0.015389347057405758,Water: basic rural
+missing: health_exp_gdp,0.013222365832015023,Missing: health exp gdp
+wat_rural_rate_5y,0.012051569533408373,Water: rural rate 5y
+region_Latin America and the Caribbean,0.010846879525086934,Region latin america and the caribbean
+wat_gap_change_5y,0.010834802352329795,Water: gap change 5y
+wat_rate_early,0.00997452992398192,Water: rate early
+is_lldc,0.009035709461699463,Is lldc
+missing: wat_hist_to_required,0.008911954925378322,Missing: wat hist to required
+missing: wat_basic_urban,0.00758405150929172,Missing: wat basic urban
+wat_rate_recent,0.0068910870241538835,Water: rate recent
+missing: log_oda_pc,0.005609939535264812,Missing: log oda pc
+san_urban_rural_gap,0.005451152071364675,Sanitation: urban rural gap
+missing: san_rural_rate_5y,0.004648516864092396,Missing: san rural rate 5y
+income_group,0.0024473438901893153,Income group
+missing: wat_rural_rate_5y,0.002117067901344436,Missing: wat rural rate 5y
+missing: wat_noservice,0.0013205572084121658,Missing: wat noservice
+missing: wat_headroom,0.00037266890861868424,Missing: wat headroom
+missing: wat_accel,6.701187626737946e-05,Missing: wat accel
+is_fragile,0.0,Is fragile
+is_ldc,0.0,Is ldc
+missing: san_safely_managed,0.0,Missing: san safely managed
+missing: san_basic_urban,0.0,Missing: san basic urban
+missing: san_noservice,0.0,Missing: san noservice
+missing: san_basic_rural,0.0,Missing: san basic rural
+missing: san_gap_change_5y,0.0,Missing: san gap change 5y
+missing: san_urban_rate_5y,0.0,Missing: san urban rate 5y
+missing: wat_urban_rural_gap,0.0,Missing: wat urban rural gap
+missing: wat_limited,0.0,Missing: wat limited
+missing: wat_unimproved,0.0,Missing: wat unimproved
+missing: san_urban_rural_gap,0.0,Missing: san urban rural gap
+missing: wat_basic,0.0,Missing: wat basic
+missing: wat_basic_rural,0.0,Missing: wat basic rural
+missing: wat_target_gap,0.0,Missing: wat target gap
+missing: wat_gap_change_5y,0.0,Missing: wat gap change 5y
+missing: wat_required_rate,0.0,Missing: wat required rate
+missing: wat_projected_2030_gap,0.0,Missing: wat projected 2030 gap
+missing: wat_rate_early,0.0,Missing: wat rate early
+missing: wat_urban_rate_5y,0.0,Missing: wat urban rate 5y
+missing: wat_rate_recent,0.0,Missing: wat rate recent
+missing: wat_rate_5y,0.0,Missing: wat rate 5y
+missing: gdp_pc_growth_5y,0.0,Missing: gdp pc growth 5y
+missing: log_gdp_pc,0.0,Missing: log gdp pc
+missing: wat_recent_margin,0.0,Missing: wat recent margin
+missing: wat_pace_margin,0.0,Missing: wat pace margin
+missing: urban_pct_change_5y,0.0,Missing: urban pct change 5y
+missing: urban_pct,0.0,Missing: urban pct
+missing: log_population,0.0,Missing: log population
+missing: pop_growth,0.0,Missing: pop growth
+missing: electricity,0.0,Missing: electricity
+missing: electricity_change_5y,0.0,Missing: electricity change 5y
+missing: income_group,0.0,Missing: income group
+region_Central and Southern Asia,0.0,Region central and southern asia
+region_Europe and Northern America,0.0,Region europe and northern america
+region_Eastern and South-Eastern Asia,0.0,Region eastern and south-eastern asia
+region_Northern Africa and Western Asia,0.0,Region northern africa and western asia
+region_Oceania,0.0,Region oceania

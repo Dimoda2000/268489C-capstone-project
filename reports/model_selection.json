@@ -1,0 +1,164 @@
+{
+  "wat": {
+    "selected_model": "Extra Trees",
+    "selection_criterion": "lowest validation log-loss (full feature set)",
+    "val_logloss": {
+      "Logistic Regression": 0.1525,
+      "SVM (RBF)": 0.1529,
+      "Neural network (MLP)": 0.1339,
+      "Random Forest": 0.1151,
+      "Extra Trees": 0.0944,
+      "XGBoost": 0.1345,
+      "LightGBM": 0.135,
+      "CatBoost": 0.1098,
+      "Stacking ensemble": 0.0997
+    },
+    "threshold": 0.49999999999999994,
+    "recency_half_life": 2,
+    "hyperparameters": {
+      "Logistic Regression": {
+        "C": 1.0129197956845732
+      },
+      "SVM (RBF)": {
+        "C": 2.334586407601624,
+        "gamma": 0.0226739865237804
+      },
+      "Neural network (MLP)": {
+        "alpha": 0.0028016351587162596,
+        "hidden_layer_sizes": [
+          64
+        ],
+        "learning_rate_init": 0.00012397420340784152
+      },
+      "Random Forest": {
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 214
+      },
+      "Extra Trees": {
+        "max_depth": null,
+        "max_features": 0.8,
+        "min_samples_leaf": 1,
+        "n_estimators": 248
+      },
+      "XGBoost": {
+        "colsample_bytree": 0.8608647605824367,
+        "learning_rate": 0.022314046859113604,
+        "max_depth": 4,
+        "min_child_weight": 1,
+        "n_estimators": 306,
+        "subsample": 0.7710164073434198
+      },
+      "LightGBM": {
+        "colsample_bytree": 0.7247253370691017,
+        "learning_rate": 0.013308570925867966,
+        "min_child_samples": 27,
+        "n_estimators": 673,
+        "num_leaves": 30,
+        "reg_lambda": 0.4609877941534894,
+        "subsample": 0.8365191150830908
+      },
+      "CatBoost": {
+        "depth": 7,
+        "iterations": 543,
+        "l2_leaf_reg": 8.491983767203795,
+        "learning_rate": 0.018891200276189388
+      },
+      "Stacking ensemble": {
+        "bases": [
+          "rf",
+          "et",
+          "xgb",
+          "lgbm",
+          "cat",
+          "svm",
+          "mlp"
+        ],
+        "meta": "LogisticRegression"
+      }
+    }
+  },
+  "san": {
+    "selected_model": "CatBoost",
+    "selection_criterion": "lowest validation log-loss (full feature set)",
+    "val_logloss": {
+      "Logistic Regression": 0.0613,
+      "SVM (RBF)": 0.0495,
+      "Neural network (MLP)": 0.0427,
+      "Random Forest": 0.0495,
+      "Extra Trees": 0.0353,
+      "XGBoost": 0.032,
+      "LightGBM": 0.0365,
+      "CatBoost": 0.0293,
+      "Stacking ensemble": 0.0323
+    },
+    "threshold": 0.49999999999999994,
+    "recency_half_life": 2,
+    "hyperparameters": {
+      "Logistic Regression": {
+        "C": 56.69849511478853
+      },
+      "SVM (RBF)": {
+        "C": 1.3292918943162166,
+        "gamma": 0.07114476009343425
+      },
+      "Neural network (MLP)": {
+        "alpha": 1.067247683632372e-05,
+        "hidden_layer_sizes": [
+          32
+        ],
+        "learning_rate_init": 0.0003823475224675188
+      },
+      "Random Forest": {
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 214
+      },
+      "Extra Trees": {
+        "max_depth": null,
+        "max_features": 0.8,
+        "min_samples_leaf": 1,
+        "n_estimators": 248
+      },
+      "XGBoost": {
+        "colsample_bytree": 0.5994212020444025,
+        "learning_rate": 0.11239275523180359,
+        "max_depth": 4,
+        "min_child_weight": 1,
+        "n_estimators": 478,
+        "subsample": 0.6296178606936361
+      },
+      "LightGBM": {
+        "colsample_bytree": 0.6872700594236812,
+        "learning_rate": 0.17254716573280354,
+        "min_child_samples": 47,
+        "n_estimators": 171,
+        "num_leaves": 27,
+        "reg_lambda": 0.004207988669606638,
+        "subsample": 0.662397808134481
+      },
+      "CatBoost": {
+        "depth": 6,
+        "iterations": 389,
+        "l2_leaf_reg": 1.8154579107953872,
+        "learning_rate": 0.06375859628711789
+      },
+      "Stacking ensemble": {
+        "bases": [
+          "rf",
+          "et",
+          "xgb",
+          "lgbm",
+          "cat",
+          "svm",
+          "mlp"
+        ],
+        "meta": "LogisticRegression"
+      }
+    }
+  }
+}

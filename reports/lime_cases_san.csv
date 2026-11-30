@@ -1,0 +1,17 @@
+case,condition,weight
+Sri Lanka 2024 outlook,-1.66 < Sanitation: recent margin <= -0.22,0.18509656573578231
+Sri Lanka 2024 outlook,Missing: wat rate recent <= 0.00,-0.08954749545637217
+Sri Lanka 2024 outlook,Missing: wat rate early <= 0.00,-0.07537033077194628
+Sri Lanka 2024 outlook,Missing: wat target gap <= 0.00,-0.06998329297728623
+Sri Lanka 2024 outlook,Missing: wat accel <= 0.00,-0.06785120319479468
+Sri Lanka 2024 outlook,Missing: wat basic <= 0.00,-0.039433268779020605
+Sri Lanka 2024 outlook,Missing: wat headroom <= 0.00,0.03754338357077822
+Sri Lanka 2024 outlook,Missing: wat limited <= 0.00,0.013586801769355214
+false negative: Cabo Verde (2016),Sanitation: recent margin > 0.07,-0.4696804425689645
+false negative: Cabo Verde (2016),Sanitation: pace margin > 0.06,-0.07222819136643562
+false negative: Cabo Verde (2016),Missing: wat limited <= 0.00,-0.07161393842399291
+false negative: Cabo Verde (2016),Missing: wat required rate <= 0.00,0.04181490521226925
+false negative: Cabo Verde (2016),Log population <= 14.39,0.03614491230969242
+false negative: Cabo Verde (2016),Missing: wat recent margin <= 0.00,-0.030760995836597298
+false negative: Cabo Verde (2016),Missing: wat headroom <= 0.00,-0.026455178980553322
+false negative: Cabo Verde (2016),Missing: san noservice <= 0.00,-0.01883249817580727

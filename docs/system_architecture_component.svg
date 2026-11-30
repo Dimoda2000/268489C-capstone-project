@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" role="img" aria-labelledby="title description">
+  <title id="title">WASH-Risk / WASHGuard system architecture</title>
+  <desc id="description">Component view showing the public data sources, preprocessing and modelling pipeline, stored outputs, Streamlit dashboard, and shared project foundations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#536b7d"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 25px Arial, sans-serif; fill: #1d2935; }
+      .subtitle { font: 14px Arial, sans-serif; fill: #65717c; }
+      .panel { fill: #f7f9fb; stroke: #8ca0b3; stroke-width: 1.5; rx: 12; }
+      .panel-data { fill: #f1f6fc; stroke: #4a83bb; }
+      .panel-pipeline { fill: #f2f8f6; stroke: #3a9a82; }
+      .panel-serving { fill: #f2f5fa; stroke: #526e90; }
+      .panel-title { font: 700 15px Arial, sans-serif; fill: #34495e; }
+      .col-title { font: 700 10px Arial, sans-serif; fill: #7a8792; letter-spacing: .3px; }
+      .card { fill: #ffffff; stroke: #c5d0da; stroke-width: 1.2; rx: 7; }
+      .card-blue { stroke: #5282b2; }
+      .card-green { stroke: #4a9b87; }
+      .card-orange { stroke: #d18443; }
+      .card-title { font: 700 12px Arial, sans-serif; fill: #263745; }
+      .card-text { font: 10px Arial, sans-serif; fill: #53616d; }
+      .card-small { font: 9px Arial, sans-serif; fill: #64727d; }
+      .store { fill: #f5f2fb; stroke: #8d78ba; stroke-width: 1.4; }
+      .store-orange { fill: #fff5ec; stroke: #d27d38; stroke-width: 1.4; }
+      .store-title { font: 700 12px Arial, sans-serif; fill: #5a4a7c; }
+      .store-text { font: 10px Arial, sans-serif; fill: #665c78; }
+      .arrow { fill: none; stroke: #536b7d; stroke-width: 1.5; marker-end: url(#arrow); }
+      .arrow-dash { fill: none; stroke: #496d9c; stroke-width: 1.6; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+      .arrow-check { fill: none; stroke: #9aa8b2; stroke-width: 1.4; stroke-dasharray: 3 4; marker-end: url(#arrow); }
+      .shared { fill: #f7f9fb; stroke: #c3ced8; stroke-width: 1.1; rx: 6; }
+      .shared-title { font: 700 11px Arial, sans-serif; fill: #34414d; }
+      .shared-text { font: 9px Arial, sans-serif; fill: #65717c; }
+      .legend { font: 9px Arial, sans-serif; fill: #596773; }
+      .accent-blue { fill: #3976ae; }
+      .accent-green { fill: #338d79; }
+      .accent-orange { fill: #d07837; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1800" height="980"/>
+  <text class="title" x="35" y="42">WASH-Risk / WASHGuard - System Architecture (component view)</text>
+  <text class="subtitle" x="35" y="66">How public WASH and socioeconomic data become evaluated models, 2030 risk outputs, and an interactive dashboard</text>
+
+  <rect class="panel panel-data" x="25" y="100" width="220" height="620"/>
+  <text class="panel-title" x="42" y="126">Data sources</text>
+
+  <rect class="card card-blue" x="43" y="200" width="184" height="112"/>
+  <rect class="accent-blue" x="43" y="200" width="4" height="112" rx="2"/>
+  <text class="card-title" x="135" y="231" text-anchor="middle">WHO/UNICEF JMP 2025</text>
+  <text class="card-text" x="135" y="254" text-anchor="middle">Household estimates</text>
+  <text class="card-small" x="135" y="273" text-anchor="middle">Water and sanitation</text>
+  <text class="card-small" x="135" y="289" text-anchor="middle">Country-year data, 2000-2024</text>
+
+  <rect class="card card-blue" x="43" y="354" width="184" height="112"/>
+  <rect class="accent-blue" x="43" y="354" width="4" height="112" rx="2"/>
+  <text class="card-title" x="135" y="385" text-anchor="middle">World Bank WDI</text>
+  <text class="card-text" x="135" y="408" text-anchor="middle">Public indicator API</text>
+  <text class="card-small" x="135" y="427" text-anchor="middle">Seven socioeconomic measures</text>
+  <text class="card-small" x="135" y="443" text-anchor="middle">Joined by ISO3 and year</text>
+
+  <text class="card-small" x="46" y="515">Raw downloads are cached locally.</text>
+  <text class="card-small" x="46" y="533">The pipeline can use cached files</text>
+  <text class="card-small" x="46" y="551">or refresh them from the sources.</text>
+
+  <rect class="panel panel-pipeline" x="260" y="100" width="1210" height="620"/>
+  <text class="panel-title" x="280" y="126">Processing pipeline</text>
+  <text class="col-title" x="342" y="166" text-anchor="middle">INGESTION</text>
+  <text class="col-title" x="482" y="166" text-anchor="middle">RAW / CACHE</text>
+  <text class="col-title" x="640" y="160" text-anchor="middle">PREPROCESSING</text>
+  <text class="col-title" x="640" y="173" text-anchor="middle">AND FEATURES</text>
+  <text class="col-title" x="795" y="166" text-anchor="middle">PROCESSED DATA</text>
+  <text class="col-title" x="962" y="160" text-anchor="middle">MODELLING AND</text>
+  <text class="col-title" x="962" y="173" text-anchor="middle">EVALUATION</text>
+  <text class="col-title" x="1147" y="160" text-anchor="middle">PREDICTION</text>
+  <text class="col-title" x="1147" y="173" text-anchor="middle">AND XAI</text>
+  <text class="col-title" x="1350" y="166" text-anchor="middle">ARTEFACTS</text>
+
+  <rect class="card card-green" x="278" y="215" width="128" height="190"/>
+  <rect class="accent-green" x="278" y="215" width="4" height="190" rx="2"/>
+  <text class="card-title" x="342" y="245" text-anchor="middle">data_loader.py</text>
+  <text class="card-text" x="342" y="271" text-anchor="middle">Fetches and parses</text>
+  <text class="card-text" x="342" y="287" text-anchor="middle">JMP workbook and</text>
+  <text class="card-text" x="342" y="303" text-anchor="middle">WDI indicators</text>
+  <text class="card-small" x="342" y="345" text-anchor="middle">Caches extracts</text>
+  <text class="card-small" x="342" y="362" text-anchor="middle">for reproducible runs</text>
+  <text class="card-small" x="342" y="387" text-anchor="middle">src/data_loader.py</text>
+
+  <path class="store" d="M425 230 C425 215 539 215 539 230 L539 535 C539 554 425 554 425 535 Z"/>
+  <ellipse class="store" cx="482" cy="230" rx="57" ry="15"/>
+  <path d="M425 535 C425 554 539 554 539 535" fill="none" stroke="#8d78ba" stroke-width="1.4"/>
+  <text class="store-title" x="482" y="286" text-anchor="middle">data/raw/</text>
+  <text class="store-text" x="482" y="312" text-anchor="middle">JMP workbook</text>
+  <text class="store-text" x="482" y="330" text-anchor="middle">WDI CSV</text>
+  <line x1="445" y1="353" x2="519" y2="353" stroke="#d7cfe8"/>
+  <text class="store-title" x="482" y="385" text-anchor="middle">JMP extract</text>
+  <text class="store-text" x="482" y="409" text-anchor="middle">Parquet cache</text>
+  <text class="store-text" x="482" y="444" text-anchor="middle">Local source</text>
+  <text class="store-text" x="482" y="462" text-anchor="middle">and interim files</text>
+
+  <rect class="card card-green" x="555" y="205" width="170" height="105"/>
+  <rect class="accent-green" x="555" y="205" width="4" height="105" rx="2"/>
+  <text class="card-title" x="640" y="232" text-anchor="middle">preprocessing.py</text>
+  <text class="card-small" x="640" y="254" text-anchor="middle">ISO3 join, quality checks,</text>
+  <text class="card-small" x="640" y="270" text-anchor="middle">causal forward-fill (up to 3y)</text>
+  <text class="card-small" x="640" y="293" text-anchor="middle">Build country-year panel</text>
+
+  <rect class="card card-green" x="555" y="328" width="170" height="105"/>
+  <rect class="accent-green" x="555" y="328" width="4" height="105" rx="2"/>
+  <text class="card-title" x="640" y="355" text-anchor="middle">feature_engineering.py</text>
+  <text class="card-small" x="640" y="377" text-anchor="middle">Levels, gaps, progress pace,</text>
+  <text class="card-small" x="640" y="393" text-anchor="middle">target distance and context</text>
+  <text class="card-small" x="640" y="416" text-anchor="middle">Features use years &lt;= t</text>
+
+  <rect class="card card-green" x="555" y="451" width="170" height="105"/>
+  <rect class="accent-green" x="555" y="451" width="4" height="105" rx="2"/>
+  <text class="card-title" x="640" y="478" text-anchor="middle">target.py</text>
+  <text class="card-small" x="640" y="500" text-anchor="middle">Risk label from realised t+6</text>
+  <text class="card-small" x="640" y="516" text-anchor="middle">value vs. path to 99% by 2030</text>
+  <text class="card-small" x="640" y="539" text-anchor="middle">Also defines trend baseline</text>
+
+  <path class="store" d="M739 230 C739 215 851 215 851 230 L851 535 C851 554 739 554 739 535 Z"/>
+  <ellipse class="store" cx="795" cy="230" rx="56" ry="15"/>
+  <path d="M739 535 C739 554 851 554 851 535" fill="none" stroke="#8d78ba" stroke-width="1.4"/>
+  <text class="store-title" x="795" y="286" text-anchor="middle">data/processed/</text>
+  <text class="store-text" x="795" y="319" text-anchor="middle">panel.parquet</text>
+  <text class="store-text" x="795" y="339" text-anchor="middle">dataset.parquet</text>
+  <line x1="758" y1="363" x2="832" y2="363" stroke="#d7cfe8"/>
+  <text class="store-text" x="795" y="394" text-anchor="middle">Country-origin</text>
+  <text class="store-text" x="795" y="412" text-anchor="middle">features and labels</text>
+  <text class="store-text" x="795" y="447" text-anchor="middle">Panel and modelling</text>
+  <text class="store-text" x="795" y="465" text-anchor="middle">dataset for downstream</text>
+  <text class="store-text" x="795" y="483" text-anchor="middle">steps and app</text>
+
+  <rect class="card card-orange" x="870" y="205" width="184" height="105"/>
+  <rect class="accent-orange" x="870" y="205" width="4" height="105" rx="2"/>
+  <text class="card-title" x="962" y="232" text-anchor="middle">models.py</text>
+  <text class="card-small" x="962" y="254" text-anchor="middle">Nine classifiers: linear, kernel,</text>
+  <text class="card-small" x="962" y="270" text-anchor="middle">neural net, trees, boosting, stack</text>
+  <text class="card-small" x="962" y="293" text-anchor="middle">Shared preprocessing pipelines</text>
+
+  <rect class="card card-orange" x="870" y="328" width="184" height="105"/>
+  <rect class="accent-orange" x="870" y="328" width="4" height="105" rx="2"/>
+  <text class="card-title" x="962" y="355" text-anchor="middle">train.py</text>
+  <text class="card-small" x="962" y="377" text-anchor="middle">Temporal split and embargo</text>
+  <text class="card-small" x="962" y="393" text-anchor="middle">Validation tuning and selection</text>
+  <text class="card-small" x="962" y="416" text-anchor="middle">Recency-weighted training</text>
+
+  <rect class="card card-orange" x="870" y="451" width="184" height="105"/>
+  <rect class="accent-orange" x="870" y="451" width="4" height="105" rx="2"/>
+  <text class="card-title" x="962" y="478" text-anchor="middle">evaluate.py</text>
+  <text class="card-small" x="962" y="500" text-anchor="middle">Test metrics and calibration</text>
+  <text class="card-small" x="962" y="516" text-anchor="middle">Bootstrap, McNemar, plots</text>
+  <text class="card-small" x="962" y="539" text-anchor="middle">CV and rolling-origin results</text>
+
+  <rect class="card card-orange" x="1065" y="235" width="165" height="135"/>
+  <rect class="accent-orange" x="1065" y="235" width="4" height="135" rx="2"/>
+  <text class="card-title" x="1147" y="265" text-anchor="middle">predict.py</text>
+  <text class="card-small" x="1147" y="289" text-anchor="middle">Score 2024 origin for</text>
+  <text class="card-small" x="1147" y="305" text-anchor="middle">the 2030 outlook</text>
+  <text class="card-small" x="1147" y="329" text-anchor="middle">Risk probability, status,</text>
+  <text class="card-small" x="1147" y="345" text-anchor="middle">trend rule and model scores</text>
+
+  <rect class="card card-orange" x="1065" y="395" width="165" height="135"/>
+  <rect class="accent-orange" x="1065" y="395" width="4" height="135" rx="2"/>
+  <text class="card-title" x="1147" y="425" text-anchor="middle">explain.py</text>
+  <text class="card-small" x="1147" y="449" text-anchor="middle">Global and country SHAP</text>
+  <text class="card-small" x="1147" y="465" text-anchor="middle">Logistic coefficients</text>
+  <text class="card-small" x="1147" y="489" text-anchor="middle">LIME case studies</text>
+  <text class="card-small" x="1147" y="513" text-anchor="middle">Saved for dashboard use</text>
+
+  <path class="store-orange" d="M1250 230 C1250 217 1445 217 1445 230 L1445 330 C1445 346 1250 346 1250 330 Z"/>
+  <ellipse class="store-orange" cx="1347.5" cy="230" rx="97.5" ry="13"/>
+  <path d="M1250 330 C1250 346 1445 346 1445 330" fill="none" stroke="#d27d38" stroke-width="1.4"/>
+  <text class="store-title" x="1347" y="270" text-anchor="middle" fill="#a65d26">models/</text>
+  <text class="store-text" x="1347" y="292" text-anchor="middle">Water and sanitation joblib bundles</text>
+  <text class="store-text" x="1347" y="311" text-anchor="middle">Pipelines, selected model, threshold</text>
+
+  <path class="store-orange" d="M1250 395 C1250 382 1445 382 1445 395 L1445 495 C1445 511 1250 511 1250 495 Z"/>
+  <ellipse class="store-orange" cx="1347.5" cy="395" rx="97.5" ry="13"/>
+  <path d="M1250 495 C1250 511 1445 511 1445 495" fill="none" stroke="#d27d38" stroke-width="1.4"/>
+  <text class="store-title" x="1347" y="435" text-anchor="middle" fill="#a65d26">reports/</text>
+  <text class="store-text" x="1347" y="457" text-anchor="middle">Metrics, model selection, CV tables</text>
+  <text class="store-text" x="1347" y="476" text-anchor="middle">Figures and explanation summaries</text>
+
+  <path class="store-orange" d="M1250 560 C1250 547 1445 547 1445 560 L1445 660 C1445 676 1250 676 1250 660 Z"/>
+  <ellipse class="store-orange" cx="1347.5" cy="560" rx="97.5" ry="13"/>
+  <path d="M1250 660 C1250 676 1445 676 1445 660" fill="none" stroke="#d27d38" stroke-width="1.4"/>
+  <text class="store-title" x="1347" y="600" text-anchor="middle" fill="#a65d26">data/processed/</text>
+  <text class="store-text" x="1347" y="622" text-anchor="middle">2030 predictions, SHAP and features</text>
+  <text class="store-text" x="1347" y="641" text-anchor="middle">Panel, dataset and app inputs</text>
+
+  <path class="arrow" d="M227 256 H268"/>
+  <path class="arrow" d="M227 410 H268"/>
+  <path class="arrow" d="M406 310 H418"/>
+  <path class="arrow" d="M539 365 H552"/>
+  <path class="arrow" d="M725 365 H736"/>
+  <path class="arrow" d="M851 365 H867"/>
+  <path class="arrow" d="M1054 365 H1062"/>
+  <path class="arrow" d="M1230 300 H1247"/>
+
+  <rect class="panel panel-serving" x="1485" y="100" width="290" height="620"/>
+  <text class="panel-title" x="1503" y="126">Online serving</text>
+
+  <rect class="card" x="1510" y="190" width="240" height="80"/>
+  <text class="card-title" x="1630" y="222" text-anchor="middle">User</text>
+  <text class="card-small" x="1630" y="243" text-anchor="middle">Views country risk and explanations</text>
+
+  <rect class="card" x="1510" y="315" width="240" height="190" stroke="#314f72" stroke-width="1.8"/>
+  <text class="card-title" x="1630" y="345" text-anchor="middle">Streamlit application</text>
+  <text class="card-small" x="1630" y="366" text-anchor="middle">app/app.py and app/pages/</text>
+  <rect x="1530" y="386" width="200" height="24" rx="4" fill="#eef2f6"/>
+  <text class="card-small" x="1630" y="402" text-anchor="middle">Dashboard and global risk map</text>
+  <rect x="1530" y="416" width="200" height="24" rx="4" fill="#eef2f6"/>
+  <text class="card-small" x="1630" y="432" text-anchor="middle">Country explorer and risk drivers</text>
+  <rect x="1530" y="446" width="200" height="24" rx="4" fill="#eef2f6"/>
+  <text class="card-small" x="1630" y="462" text-anchor="middle">Performance and methodology</text>
+  <text class="card-small" x="1630" y="488" text-anchor="middle">Displays precomputed pipeline outputs</text>
+
+  <rect class="card" x="1510" y="550" width="240" height="96"/>
+  <text class="card-title" x="1630" y="578" text-anchor="middle">app/utils.py</text>
+  <text class="card-small" x="1630" y="600" text-anchor="middle">Loads predictions, panel, reports,</text>
+  <text class="card-small" x="1630" y="616" text-anchor="middle">and local explanation files</text>
+
+  <path class="arrow" d="M1630 270 V308"/>
+  <path class="arrow" d="M1630 547 V510"/>
+  <path class="arrow-dash" d="M1445 610 H1480 V598 H1507"/>
+  <path class="arrow-dash" d="M1445 445 H1474 V580 H1507"/>
+
+  <text class="panel-title" x="25" y="762">Shared foundations</text>
+  <rect class="shared" x="25" y="780" width="320" height="105"/>
+  <text class="shared-title" x="185" y="810" text-anchor="middle">src/config.py</text>
+  <text class="shared-text" x="185" y="835" text-anchor="middle">Paths, years, target, split, random seed</text>
+  <text class="shared-text" x="185" y="853" text-anchor="middle">and methodology constants</text>
+
+  <rect class="shared" x="355" y="780" width="320" height="105"/>
+  <text class="shared-title" x="515" y="810" text-anchor="middle">run_pipeline.py</text>
+  <text class="shared-text" x="515" y="835" text-anchor="middle">Runs acquisition, preprocessing, training,</text>
+  <text class="shared-text" x="515" y="853" text-anchor="middle">prediction and explainability in order</text>
+
+  <rect class="shared" x="685" y="780" width="320" height="105"/>
+  <text class="shared-title" x="845" y="810" text-anchor="middle">tests/ (pytest)</text>
+  <text class="shared-text" x="845" y="835" text-anchor="middle">Checks leakage, split embargo, uniqueness,</text>
+  <text class="shared-text" x="845" y="853" text-anchor="middle">coverage ranges and label eligibility</text>
+
+  <rect class="shared" x="1015" y="780" width="320" height="105"/>
+  <text class="shared-title" x="1175" y="810" text-anchor="middle">notebooks/01-07</text>
+  <text class="shared-text" x="1175" y="835" text-anchor="middle">EDA, cleaning, features, targets, modelling,</text>
+  <text class="shared-text" x="1175" y="853" text-anchor="middle">evaluation and explainability workflow</text>
+
+  <rect class="shared" x="1345" y="780" width="430" height="105"/>
+  <text class="shared-title" x="1560" y="810" text-anchor="middle">docs/ and requirements.txt</text>
+  <text class="shared-text" x="1560" y="835" text-anchor="middle">Architecture, project definition, methodology</text>
+  <text class="shared-text" x="1560" y="853" text-anchor="middle">and pinned environment dependencies</text>
+
+  <line x1="35" y1="924" x2="70" y2="924" stroke="#536b7d" stroke-width="1.5"/>
+  <text class="legend" x="78" y="928">Batch pipeline flow</text>
+  <line x1="220" y1="924" x2="255" y2="924" stroke="#496d9c" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text class="legend" x="263" y="928">Stored outputs read by the dashboard</text>
+  <line x1="493" y1="924" x2="528" y2="924" stroke="#9aa8b2" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <text class="legend" x="536" y="928">Tests and documentation support the workflow</text>
+  <text class="legend" x="1770" y="928" text-anchor="end">Batch scoring; no model training occurs during dashboard requests</text>
+</svg>

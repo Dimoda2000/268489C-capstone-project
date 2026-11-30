@@ -1,0 +1,25 @@
+case,condition,weight
+Sri Lanka 2024 outlook,Water: recent margin <= -0.73,0.08617833169914486
+Sri Lanka 2024 outlook,Water: hist to required <= 0.31,0.07704782670651625
+Sri Lanka 2024 outlook,-12.89 < Water: projected 2030 gap <= -2.13,0.054984195109839734
+Sri Lanka 2024 outlook,Water: pace margin <= -0.73,0.05237681959768902
+Sri Lanka 2024 outlook,Missing: san hist to required <= 0.00,0.043976188443083555
+Sri Lanka 2024 outlook,Missing: san rate early <= 0.00,0.03164584490447024
+Sri Lanka 2024 outlook,Missing: pop growth <= 0.00,0.019716575832714852
+Sri Lanka 2024 outlook,Missing: san projected 2030 gap <= 0.00,0.01605303181458612
+false negative: Botswana (2016),Water: hist to required > 1.23,-0.18275489923662028
+false negative: Botswana (2016),Water: recent margin > 0.05,-0.15423361608357974
+false negative: Botswana (2016),Water: projected 2030 gap > 0.88,-0.10172444623418182
+false negative: Botswana (2016),Water: pace margin > 0.05,-0.08417880346363336
+false negative: Botswana (2016),Missing: san hist to required <= 0.00,0.04581402340937885
+false negative: Botswana (2016),Missing: san pace margin <= 0.00,0.035644290157311714
+false negative: Botswana (2016),Missing: san projected 2030 gap <= 0.00,-0.028710754663625156
+false negative: Botswana (2016),Missing: san rate 5y <= 0.00,-0.02625976585869731
+false positive: Seychelles (2017),Missing: san accel <= 0.00,-0.09472353926450694
+false positive: Seychelles (2017),-0.73 < Water: recent margin <= -0.11,0.0732309099958563
+false positive: Seychelles (2017),Missing: san projected 2030 gap <= 0.00,0.07163398772017825
+false positive: Seychelles (2017),0.31 < Water: hist to required <= 0.67,0.06903336003562768
+false positive: Seychelles (2017),Missing: san hist to required <= 0.00,0.05723344913037972
+false positive: Seychelles (2017),Missing: san noservice <= 0.00,-0.05410493754983065
+false positive: Seychelles (2017),Missing: san rate 5y <= 0.00,-0.02773657772858803
+false positive: Seychelles (2017),Missing: san rate early <= 0.00,0.027537201405631116

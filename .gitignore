@@ -1,0 +1,11 @@
+# raw downloads are re-created by `python run_pipeline.py` (JMP xlsx is 25 MB)
+data/raw/
+# Keep the course-provided guide local; do not redistribute it in the public repo.
+Capstone Project – Student Guide.pdf
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.streamlit/secrets.toml

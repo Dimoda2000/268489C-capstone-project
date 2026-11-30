@@ -1,0 +1,61 @@
+[1/6] Acquire data (JMP 2025 world file, World Bank WDI)
+[2/6] Integrate, quality checks, causal forward-fill
+[3/6] Features + labels
+[4/6] Train, evaluate, ablation, robustness, extension
+== wat
+  [wat] A_wash_levels    logreg
+  [wat] A_wash_levels    rf
+  [wat] A_wash_levels    xgb
+  [wat] B_plus_momentum  logreg
+  [wat] B_plus_momentum  rf
+  [wat] B_plus_momentum  xgb
+  [wat] C_plus_socio     logreg
+  [wat] C_plus_socio     rf
+  [wat] C_plus_socio     xgb
+  [wat] D_full           logreg
+  [wat] D_full           rf
+  [wat] D_full           xgb
+== san
+  [san] A_wash_levels    logreg
+  [san] A_wash_levels    rf
+  [san] A_wash_levels    xgb
+  [san] B_plus_momentum  logreg
+  [san] B_plus_momentum  rf
+  [san] B_plus_momentum  xgb
+  [san] C_plus_socio     logreg
+  [san] C_plus_socio     rf
+  [san] C_plus_socio     xgb
+  [san] D_full           logreg
+  [san] D_full           rf
+  [san] D_full           xgb
+== slowdown extension
+done
+[5/6] Predict 2024 -> 2030 outlook
+wat {'HIGH RISK': 120, 'Near-universal (>=99%)': 89, 'No data': 14, 'LOW RISK': 10}
+san {'HIGH RISK': 143, 'Near-universal (>=99%)': 64, 'No data': 15, 'LOW RISK': 11}
+[6/6] Explainability (SHAP, LR coefficients, LIME)
+wat                          label  mean_abs_shap
+     Water: projected 2030 gap       0.109409
+       Water: hist to required       0.094091
+Sanitation: projected 2030 gap       0.021127
+       Sanitation: basic urban       0.018801
+            Water: rate recent       0.014830
+     Sanitation: required rate       0.014734
+          Water: required rate       0.013858
+          Water: rural rate 5y       0.012340
+          Sanitation: headroom       0.011046
+                   Electricity       0.010393
+Background dataset has 300 samples but max_samples=100. Subsampling to 100 samples for SHAP value computation. To use all samples, set max_samples=300 when initializing the masker.
+Background dataset has 300 samples but max_samples=100. Subsampling to 100 samples for SHAP value computation. To use all samples, set max_samples=300 when initializing the masker.
+san                          label  mean_abs_shap
+Sanitation: projected 2030 gap       8.990529
+     Sanitation: required rate       8.050684
+          Water: required rate       3.670138
+                       Is sids       2.094499
+       Sanitation: basic urban       1.931583
+  Sanitation: hist to required       1.412980
+       Sanitation: rate recent       1.342029
+                    Log gdp pc       1.306532
+         Sanitation: noservice       1.239812
+           Sanitation: rate 5y       1.102045
+Finished in 13.8 min. Launch the app with:  streamlit run app/app.py
