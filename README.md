@@ -1,5 +1,6 @@
 # WASH-Risk · WASHGuard
 **Machine learning-based early warning of countries at risk of missing 2030 drinking-water and sanitation targets**
+
 CS5998 Capstone Project — MSc Data Science & AI
 
 | Problem type | Data type | Technique | System context |
